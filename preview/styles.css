@@ -2539,3 +2539,19 @@ body.light-theme .notification-banner-push .content .text {
     box-shadow: 0 0 8px rgba(157, 78, 221, 0.2);
 }
 
+/* Google login button hover effects */
+.btn-google-login {
+    transition: all 0.2s ease-in-out !important;
+}
+
+.btn-google-login:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.18) !important;
+}
+
+.btn-google-login:active {
+    transform: translateY(0);
+}
+
