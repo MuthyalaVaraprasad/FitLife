@@ -1,4 +1,27 @@
 // ========================================================
+// FIREBASE AUTHENTICATION CONFIGURATION
+// To enable real SMS verification, replace these values with your Firebase Project config.
+// ========================================================
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+const isRealFirebaseEnabled = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.apiKey !== "";
+
+if (isRealFirebaseEnabled) {
+    try {
+        firebase.initializeApp(firebaseConfig);
+    } catch (e) {
+        console.error("Firebase Initialization Error:", e);
+    }
+}
+
+// ========================================================
 // FITLIFE PREMIUM SIMULATOR CENTRAL STATE (V4 3D AI SPECIAL)
 // ========================================================
 
@@ -553,22 +576,84 @@ function setupEventListeners() {
         });
     }
 
+    // Setup invisible reCAPTCHA for Firebase Phone Authentication if enabled
+    if (isRealFirebaseEnabled && typeof firebase !== 'undefined') {
+        try {
+            window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+                'size': 'invisible'
+            });
+        } catch (e) {
+            console.error("reCAPTCHA Setup Error:", e);
+        }
+    }
+
     // Phone / OTP Verification inputs auto-tabbing and routing
     const btnSendOtp = document.getElementById('btn-send-otp');
     if (btnSendOtp) {
         btnSendOtp.addEventListener('click', () => {
-            const phoneInput = document.getElementById('input-phone').value;
+            const phoneInput = document.getElementById('input-phone').value.trim();
             if (!phoneInput) {
                 alert('Please enter a phone number.');
                 return;
             }
-            document.getElementById('auth-phone-step').classList.add('hidden');
-            document.getElementById('auth-otp-step').classList.remove('hidden');
-            
-            // Auto focus on first box
-            const otpBoxes = document.querySelectorAll('.otp-box');
-            if (otpBoxes[0]) otpBoxes[0].focus();
+
+            if (isRealFirebaseEnabled && typeof firebase !== 'undefined') {
+                showNotchNotification('🔐 Contacting Firebase Auth...');
+                
+                // Clear existing recaptcha element to prevent double rendering if clicked multiple times
+                const recaptchaContainer = document.getElementById('recaptcha-container');
+                if (recaptchaContainer) recaptchaContainer.innerHTML = '';
+                
+                try {
+                    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+                        'size': 'invisible'
+                    });
+                    
+                    firebase.auth().signInWithPhoneNumber(phoneInput, window.recaptchaVerifier)
+                        .then((confirmationResult) => {
+                            window.confirmationResult = confirmationResult;
+                            showNotchNotification('📨 Verification code sent to your phone!');
+                            
+                            document.getElementById('auth-phone-step').classList.add('hidden');
+                            document.getElementById('auth-otp-step').classList.remove('hidden');
+                            
+                            const otpBoxes = document.querySelectorAll('.otp-box');
+                            if (otpBoxes[0]) otpBoxes[0].focus();
+                        })
+                        .catch((error) => {
+                            console.error("Firebase Send SMS Error:", error);
+                            showNotchNotification('❌ Firebase Error: ' + error.message);
+                            // Fallback to Demo Mode on failure so user doesn't get blocked
+                            setTimeout(() => {
+                                showNotchNotification('⚠️ Falling back to Demo Mode.');
+                                triggerDemoAuthStep();
+                            }, 1800);
+                        });
+                } catch (e) {
+                    console.error("Firebase Sign-in Error:", e);
+                    triggerDemoAuthStep();
+                }
+            } else {
+                // Demo Mode Trigger
+                showNotchNotification('⚠️ Running in Demo Auth mode. Update firebaseConfig in app.js for real SMS.');
+                triggerDemoAuthStep();
+            }
         });
+    }
+
+    function triggerDemoAuthStep() {
+        document.getElementById('auth-phone-step').classList.add('hidden');
+        document.getElementById('auth-otp-step').classList.remove('hidden');
+        
+        // Auto focus on first box and pre-fill code for validation ease in demo mode
+        const otpBoxes = document.querySelectorAll('.otp-box');
+        if (otpBoxes[0]) {
+            otpBoxes[0].focus();
+            otpBoxes[0].value = '1';
+            otpBoxes[1].value = '2';
+            otpBoxes[2].value = '3';
+            otpBoxes[3].value = '4';
+        }
     }
 
     // OTP inputs key events
@@ -595,14 +680,36 @@ function setupEventListeners() {
                 alert('Please enter the 4-digit code.');
                 return;
             }
-            transitionScreen('screen-auth', 'screen-home');
+
+            if (isRealFirebaseEnabled && window.confirmationResult) {
+                showNotchNotification('🔐 Verifying with Firebase...');
+                window.confirmationResult.confirm(code)
+                    .then((result) => {
+                        showNotchNotification('🔐 Real login verified successfully!');
+                        transitionScreen('screen-auth', 'screen-home');
+                    })
+                    .catch((error) => {
+                        console.error("Firebase verification failed:", error);
+                        showNotchNotification('❌ Incorrect code: ' + error.message);
+                    });
+            } else {
+                // Demo Mode verification success
+                showNotchNotification('🔐 Login verified successfully!');
+                transitionScreen('screen-auth', 'screen-home');
+            }
         });
     }
 
     const btnResendOtp = document.getElementById('btn-resend-otp');
     if (btnResendOtp) {
         btnResendOtp.addEventListener('click', () => {
-            alert('🔄 OTP code resent to +1 (555) 987-6543!');
+            const phoneInput = document.getElementById('input-phone').value.trim();
+            if (isRealFirebaseEnabled && window.confirmationResult) {
+                showNotchNotification('🔄 Requesting resend...');
+                document.getElementById('btn-send-otp').click();
+            } else {
+                alert(`🔄 OTP code resent to ${phoneInput || '+1 (555) 987-6543'}!`);
+            }
         });
     }
 
