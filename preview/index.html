@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife Premium Mobile Simulator</title>
+    <!-- Google Fonts Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="simulation-container">
+        <!-- Phone simulator bezel -->
+        <div class="smartphone-frame">
+            <!-- Notch / speaker -->
+            <div class="phone-notch"></div>
+            <!-- Screen container -->
+            <div class="screen-viewport">
+                <!-- Simulated Dynamic Notch Push Notification Banner -->
+                <div class="notification-banner-push hidden" id="notification-banner-push">
+                    <span class="icon">🔔</span>
+                    <div class="content">
+                        <span class="title">FitLife Push</span>
+                        <span class="text" id="notification-banner-text">Time for hydration! Drink 250ml.</span>
+                    </div>
+                </div>
+
+                <!-- Status bar -->
+                <div class="phone-status-bar">
+                    <span class="time" id="status-time">9:41</span>
+                    <div class="status-icons">
+                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.07 19.58 10.48 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16 8H8a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V10a2 2 0 00-2-2zM12 6c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2z"/></svg>
+                    </div>
+                </div>
+
+                <!-- 1. SPLASH SCREEN -->
+                <div class="screen active" id="screen-splash">
+                    <div class="splash-content">
+                        <div class="splash-vector">
+                            <svg viewBox="0 0 100 100" class="runner-svg">
+                                <circle cx="50" cy="50" r="38" stroke="rgba(157, 78, 221, 0.08)" stroke-width="3" fill="rgba(123, 44, 191, 0.04)" />
+                                <line x1="15" y1="35" x2="30" y2="35" class="motion-streak s-1" />
+                                <line x1="10" y1="50" x2="28" y2="50" class="motion-streak s-2" />
+                                <line x1="18" y1="65" x2="32" y2="65" class="motion-streak s-3" />
+                                <circle cx="42" cy="22" r="6" class="runner-head" />
+                                <path d="M44,28 Q50,42 42,60" class="runner-limb torso" />
+                                <path d="M45,35 L62,38 L72,25" class="runner-limb" />
+                                <path d="M45,35 L30,42 L22,30" class="runner-limb back-limb" />
+                                <path d="M42,60 L62,68 L52,88" class="runner-limb" />
+                                <path d="M42,60 L22,68 L25,92" class="runner-limb back-limb" />
+                            </svg>
+                        </div>
+                        <h1 class="logo-text">FitLife</h1>
+                        <p class="tagline">Your Health, Your Strength</p>
+                        <div class="loading-bar-container">
+                            <span class="loading-label">Loading...</span>
+                            <div class="progress-track">
+                                <div class="progress-bar" id="splash-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. ONBOARDING SCREENS -->
+                <div class="screen" id="screen-onboarding">
+                    <span class="btn-skip" id="btn-onboarding-skip">Skip</span>
+                    <div class="onboarding-slides">
+                        <div class="slide active" id="slide-1">
+                            <div class="onboarding-art">
+                                <svg viewBox="0 0 100 100" class="onboarding-svg">
+                                    <circle cx="50" cy="50" r="36" class="decor-ring" />
+                                    <path d="M45,35 Q52,48 45,65" class="runner-limb torso" />
+                                    <circle cx="43" cy="28" r="5" class="runner-head" />
+                                    <path d="M45,40 L60,45 L70,32" class="runner-limb" />
+                                    <path d="M45,65 L65,75 L55,92" class="runner-limb" />
+                                    <path d="M45,65 L28,75 L32,95" class="runner-limb back-limb" />
+                                </svg>
+                            </div>
+                            <h2>Track Your Workouts</h2>
+                            <p>Track workouts, steps, calories and all your activities in one place.</p>
+                        </div>
+                        <div class="slide" id="slide-2">
+                            <div class="onboarding-art">
+                                <svg viewBox="0 0 100 100" class="onboarding-svg">
+                                    <circle cx="50" cy="50" r="36" class="decor-ring" />
+                                    <circle cx="50" cy="25" r="6" class="runner-head" />
+                                    <path d="M50,31 L50,65" class="runner-limb torso" />
+                                    <path d="M30,50 Q15,62 35,78 L65,78 Q85,62 70,50" class="runner-limb" />
+                                    <circle cx="50" cy="50" r="18" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" fill="none" />
+                                </svg>
+                            </div>
+                            <h2>Stay Healthy Every Day</h2>
+                            <p>Set goals, build healthy habits and stay consistent for a better you.</p>
+                        </div>
+                        <div class="slide" id="slide-3">
+                            <div class="onboarding-art">
+                                <svg viewBox="0 0 100 100" class="onboarding-svg">
+                                    <circle cx="50" cy="50" r="36" class="decor-ring" />
+                                    <line x1="18" y1="50" x2="82" y2="50" class="runner-limb" style="stroke-width: 5px;" />
+                                    <rect x="10" y="32" width="8" height="36" rx="2" class="barbell-plate" />
+                                    <rect x="82" y="32" width="8" height="36" rx="2" class="barbell-plate" />
+                                    <rect x="25" y="15" width="8" height="30" rx="1.5" fill="rgba(157, 78, 221, 0.4)" />
+                                    <rect x="46" y="10" width="8" height="35" rx="1.5" fill="rgba(157, 78, 221, 0.6)" />
+                                    <rect x="67" y="5" width="8" height="40" rx="1.5" fill="var(--neon-purple)" />
+                                </svg>
+                            </div>
+                            <h2>Achieve Your Fitness Goals</h2>
+                            <p>Get insights, track progress and achieve your fitness goals faster.</p>
+                        </div>
+                    </div>
+                    <div class="onboarding-controls">
+                        <div class="pagination-dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                        <button class="neon-btn font-outfit" id="btn-onboarding-next">Next</button>
+                    </div>
+                </div>
+
+                <!-- 3. AUTH SCREEN (PHONE & OTP ONLY) -->
+                <div class="screen" id="screen-auth">
+                    <div class="auth-wrapper">
+                        <h2 class="auth-title">Welcome to FitLife</h2>
+                        <p class="auth-subtitle">Verify your phone to continue</p>
+
+                        <!-- Step A: Enter Phone -->
+                        <div class="auth-form" id="auth-phone-step">
+                            <div class="input-group">
+                                <label>Phone Number</label>
+                                <div class="input-wrapper">
+                                    <span class="icon">📞</span>
+                                    <input type="tel" placeholder="+1 (555) 000-0000" id="input-phone" value="+1 (555) 987-6543">
+                                </div>
+                            </div>
+                            <button class="neon-btn font-outfit" id="btn-send-otp" style="margin-top: 15px;">Send OTP Code</button>
+                        </div>
+
+                        <!-- Step B: Enter OTP (Hidden by default) -->
+                        <div class="auth-form hidden" id="auth-otp-step">
+                            <div class="input-group">
+                                <label>Enter 4-Digit Verification Code</label>
+                                <div class="otp-inputs-row">
+                                    <input type="text" maxlength="1" class="otp-box" value="1">
+                                    <input type="text" maxlength="1" class="otp-box" value="2">
+                                    <input type="text" maxlength="1" class="otp-box" value="3">
+                                    <input type="text" maxlength="1" class="otp-box" value="4">
+                                </div>
+                            </div>
+                            <span class="forgot-pw" id="btn-resend-otp">Resend OTP Code</span>
+                            <button class="neon-btn font-outfit" id="btn-verify-otp" style="margin-top: 15px;">Verify & Login</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. HOME DASHBOARD -->
+                <div class="screen" id="screen-home">
+                    <div class="dash-header">
+                        <div id="btn-dashboard-calendar-header" style="cursor:pointer;">
+                            <h3 class="greeting">Good Morning, Alex! 👋</h3>
+                            <span class="sub-greeting" id="dash-date-text">Thursday, May 28, 2026</span>
+                        </div>
+                        <div class="notification-icon" id="btn-notification">
+                            🔔
+                        </div>
+                    </div>
+
+                    <!-- Progress Glass Card -->
+                    <div class="glass-card progress-card glow-shadow">
+                        <div class="progress-card-header" style="width: 100%; margin-bottom: 8px;">
+                            <span class="card-title-mini" style="font-family: var(--font-outfit); font-weight: bold; font-size: 13px;">Today's Progress</span>
+                        </div>
+                        <div class="progress-card-body" style="display: flex; flex-wrap: wrap; align-items: center; gap: min(16px, 2vh); justify-content: center; width: 100%;">
+                            <div class="progress-circle-wrapper" style="flex-shrink: 0;">
+                                <svg viewBox="0 0 100 100" class="radial-svg">
+                                    <circle cx="50" cy="50" r="40" class="circle-track" />
+                                    <circle cx="50" cy="50" r="40" class="circle-progress" id="dash-circle-progress" stroke-dashoffset="62.8" />
+                                </svg>
+                                <span class="percentage" id="dash-percentage-text">75%</span>
+                            </div>
+                            <div class="mini-stats" style="flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 6px;">
+                                <div class="m-row">
+                                    <span class="icon orange">🔥</span>
+                                    <div class="details">
+                                        <div class="row-stat">
+                                            <span class="lbl">Calories</span>
+                                            <span class="val" id="text-calories-burned">680 / 900 kcal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-row">
+                                    <span class="icon blue">👣</span>
+                                    <div class="details">
+                                        <div class="row-stat">
+                                            <span class="lbl">Steps</span>
+                                            <span class="val" id="text-steps">7,245 / 10,000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="m-row">
+                                    <span class="icon purple">⏱️</span>
+                                    <div class="details">
+                                        <div class="row-stat">
+                                            <span class="lbl">Workouts</span>
+                                            <span class="val" id="text-duration">45 / 60 min</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2x3 Quick Actions Grid -->
+                    <h4 class="section-title">Quick Actions</h4>
+                    <div class="quick-actions-grid">
+                        <div class="q-card p-glow" id="qa-add-workout">
+                            <span class="icon">🏋️</span>
+                            <span>Workout</span>
+                        </div>
+                        <div class="q-card r-glow" id="qa-log-activity">
+                            <span class="icon">📝</span>
+                            <span>Log Act</span>
+                        </div>
+                        <div class="q-card b-glow" id="qa-water">
+                            <span class="icon">💧</span>
+                            <span>Water</span>
+                        </div>
+                        <div class="q-card i-glow" id="qa-body-stats">
+                            <span class="icon">📊</span>
+                            <span>Body Stats</span>
+                        </div>
+                        <div class="q-card g-glow" id="qa-sleep-mood">
+                            <span class="icon">🌙</span>
+                            <span>Sleep/Mood</span>
+                        </div>
+                        <div class="q-card pink-glow" id="qa-diet-meals">
+                            <span class="icon">🥗</span>
+                            <span>Diet/Meals</span>
+                        </div>
+                    </div>
+
+                    <div style="height: 80px;"></div>
+                </div>
+
+                <!-- 5. WORKOUTS HUB SCREEN -->
+                <div class="screen" id="screen-workouts">
+                    <div class="dash-header">
+                        <h2 class="title-main">Workouts</h2>
+                        <span class="add-icon" id="btn-add-workout-nav">+</span>
+                    </div>
+
+
+
+                    <div class="workouts-list" id="list-workouts-history">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- 6. PROGRESS DASHBOARD (3-TAB WEEKLY, MONTHLY & REAL MONTH-WISE CALENDAR) -->
+                <div class="screen" id="screen-analytics">
+                    <div class="analytics-tabs-header">
+                        <span class="tab active" id="tab-btn-summary">Weekly</span>
+                        <span class="tab" id="tab-btn-progress">Monthly</span>
+                        <span class="tab" id="tab-btn-calendar">Calendar</span>
+                    </div>
+
+                    <!-- TAB A: Weekly Overview -->
+                    <div class="tab-body-container" id="tab-body-summary">
+                        <div class="filter-wrapper" style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="dropdown-pill">Weekly Stats ▾</span>
+                            <button class="glass-card compact-btn" id="btn-export-pdf">📥 PDF Report</button>
+                        </div>
+
+                        <div class="glass-card metric-chart-card" style="margin-bottom:12px;">
+                            <span class="label">Weekly Steps</span>
+                            <div class="val-row">
+                                <h3>52,345</h3>
+                                <span class="unit">steps total</span>
+                            </div>
+                            <div class="sparkline-wrapper">
+                                <svg viewBox="0 0 200 60" class="sparkline-svg">
+                                    <path d="M0,45 Q30,15 60,35 T120,20 T180,42 L200,45" class="line-path green" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="glass-card metric-chart-card">
+                            <span class="label">Weekly Calories Burned</span>
+                            <div class="val-row">
+                                <h3>2,930</h3>
+                                <span class="unit">kcal total</span>
+                            </div>
+                            <div class="sparkline-wrapper">
+                                <svg viewBox="0 0 200 60" class="sparkline-svg">
+                                    <path d="M0,35 Q30,48 60,25 T120,40 T180,18 L200,20" class="line-path pink" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- AI Smart Suggestion Card -->
+                        <div class="glass-card clay-card float-3d" id="ai-suggestions-progress" style="margin: 15px 0 0 0; padding: 14px;">
+                            <span class="card-title-mini" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-family:var(--font-outfit); font-weight:bold; font-size:12px; color:var(--neon-blue);">
+                                <span>🤖 AI Smart Suggestion</span>
+                                <span class="xp-badge" style="background:rgba(0,229,255,0.1); color:var(--neon-blue); font-size: 8px;">Active</span>
+                            </span>
+                            <div class="suggestion-content" style="display:flex; align-items:center; gap:12px;">
+                                <span style="font-size:24px;">💡</span>
+                                <div class="text">
+                                    <p id="ai-suggestion-text" style="font-size:10px; color:white; line-height:1.4; font-weight: normal;">Based on your activity, taking a brisk 10-minute walk now will stabilize your blood sugar levels and burn an extra 85 kcal!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB B: Monthly Overview (Hidden by default) -->
+                    <div class="tab-body-container hidden" id="tab-body-monthly">
+                        <div class="filter-wrapper">
+                            <span class="dropdown-pill">Monthly Summary ▾</span>
+                        </div>
+
+                        <div class="glass-card progress-card glow-shadow" style="margin-bottom:16px;">
+                            <div class="progress-circle-wrapper medium">
+                                <svg viewBox="0 0 100 100" class="radial-svg">
+                                    <circle cx="50" cy="50" r="40" class="circle-track" />
+                                    <circle cx="50" cy="50" r="40" class="circle-progress" stroke-dashoffset="55" />
+                                </svg>
+                                <span class="percentage">78%</span>
+                            </div>
+                            <div class="mini-stats">
+                                <span class="card-title-mini">Monthly Progress</span>
+                                <span class="bmi-badge green" style="display:inline-block; margin-bottom:5px;">Great job! You're on track</span>
+                                <p style="color:var(--text-secondary); font-size: 11px; line-height: 1.4;">You have completed 78% of goals this month.</p>
+                            </div>
+                        </div>
+
+                        <h4 class="section-title">Monthly Weight Progress (kg)</h4>
+                        <div class="glass-card chart-card-weight">
+                            <div class="sparkline-wrapper large">
+                                <svg viewBox="0 0 200 80" class="sparkline-svg">
+                                    <path d="M0,60 Q30,55 60,40 T120,25 T180,10 L200,5" class="line-path purple" />
+                                </svg>
+                            </div>
+                            <div class="weight-labels">
+                                <span>1 May</span>
+                                <span>15 May</span>
+                                <span>30 May</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB C: Month-wise Visual Workout Calendar (Hidden by default) -->
+                    <div class="tab-body-container hidden" id="tab-body-calendar">
+                        <div class="glass-card calendar-widget-card" style="margin-bottom:20px;">
+                            <div class="calendar-header-row">
+                                <span class="arrow-btn" id="btn-prog-cal-prev">◀</span>
+                                <span class="month-title bold" id="text-prog-cal-month-title">MAY 2026</span>
+                                <span class="arrow-btn" id="btn-prog-cal-next">▶</span>
+                            </div>
+                            <!-- Weekdays -->
+                            <div class="calendar-days-grid weekdays">
+                                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                            </div>
+                            <!-- Days grid -->
+                            <div class="calendar-days-grid days" id="grid-prog-calendar-days">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Selected Day Workouts List -->
+                        <h4 class="section-title" id="text-prog-selected-date-logs">Workouts Logged on May 28</h4>
+                        <div class="workouts-list" id="list-prog-calendar-day-logs">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <div style="height: 80px;"></div>
+                </div>
+
+                <!-- 6.5. AI SMART DASHBOARD -->
+                <div class="screen" id="screen-ai-smart">
+                    <div class="dash-header" style="margin-bottom:12px;">
+                        <h2 class="title-main">AI Smart</h2>
+                    </div>
+                    <div class="form-scrollable">
+                        <!-- AI Coach Chatbot Section -->
+                        <div class="glass-card chatbot-card-smart glow-shadow" style="margin-bottom: 20px; display: flex; flex-direction: column; height: 260px; padding: 12px; border: 1px solid rgba(157, 78, 221, 0.15); background: linear-gradient(135deg, rgba(157, 78, 221, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);">
+                            <div style="font-weight: bold; color: var(--neon-purple); font-size:11px; font-family:var(--font-outfit); display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                                🤖 <span>AI Coach Advisor</span>
+                            </div>
+                            <div class="chat-history" id="chat-coach-history" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-bottom: 6px; font-size:10px;">
+                                <div class="chat-bubble ai" style="background: rgba(157, 78, 221, 0.08); border: 1px solid rgba(157, 78, 221, 0.15); border-radius: 12px 12px 12px 2px; padding: 6px 10px; color: white; align-self: flex-start; max-width: 85%; line-height: 1.3;">
+                                    Hello Alex! I am your AI Fitness Coach. Ask me anything about your progress, calorie plans, or body stats!
+                                </div>
+                            </div>
+                            <div class="quick-chats-prompts" style="display: flex; gap: 6px; margin-bottom: 6px; overflow-x: auto; padding-bottom: 4px;">
+                                <span class="prompt-chip" data-prompt="Suggest a workout for weight loss" style="font-size: 8px; padding: 3px 6px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 10px; cursor: pointer; color: var(--text-secondary); white-space: nowrap;">🔥 Fat Loss</span>
+                                <span class="prompt-chip" data-prompt="Recommend a strength building plan" style="font-size: 8px; padding: 3px 6px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 10px; cursor: pointer; color: var(--text-secondary); white-space: nowrap;">💪 Build Muscle</span>
+                                <span class="prompt-chip" data-prompt="What should my daily calorie limit be?" style="font-size: 8px; padding: 3px 6px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 10px; cursor: pointer; color: var(--text-secondary); white-space: nowrap;">🍏 Calorie Advice</span>
+                            </div>
+                            <div class="chat-input-bar" style="display: flex; gap: 6px; align-items: center;">
+                                <input type="text" placeholder="Ask AI Coach..." id="input-chat-coach" style="flex: 1; height: 28px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: 6px; padding: 0 10px; color: white; font-size: 9px; outline: none;">
+                                <button class="chat-send-btn" id="btn-chat-coach-send" style="width: 28px; height: 28px; background: var(--neon-purple); border: none; border-radius: 6px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 11px; transition: background 0.2s;">➔</button>
+                            </div>
+                        </div>
+                        <div class="ai-hub-grid">
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="sleepquality">
+                                <span class="icon">🛌</span>
+                                <span class="title">Sleep Predictor</span>
+                            </div>
+                            <div class="ai-tool-card clay-card blue-glow" data-tool="sweatrate_adv">
+                                <span class="icon">💦</span>
+                                <span class="title">Electrolyte Plan</span>
+                            </div>
+                            <div class="ai-tool-card clay-card orange-glow" data-tool="doms">
+                                <span class="icon">⚡</span>
+                                <span class="title">Soreness DOMS</span>
+                            </div>
+                            <div class="ai-tool-card clay-card pink-glow" data-tool="hr_recovery">
+                                <span class="icon">💓</span>
+                                <span class="title">HR Recovery</span>
+                            </div>
+                            <div class="ai-tool-card clay-card g-glow" data-tool="pace_predictor">
+                                <span class="icon">🏃</span>
+                                <span class="title">Pace Predictor</span>
+                            </div>
+                            <div class="ai-tool-card clay-card b-glow" data-tool="burnout_risk">
+                                <span class="icon">🔋</span>
+                                <span class="title">CNS Burnout</span>
+                            </div>
+                            <div class="ai-tool-card clay-card r-glow" data-tool="workout_generator">
+                                <span class="icon">🏋️</span>
+                                <span class="title">Plan Generator</span>
+                            </div>
+                            <div class="ai-tool-card clay-card green-glow" data-tool="calorie_planner">
+                                <span class="icon">🍏</span>
+                                <span class="title">Calorie Cycle</span>
+                            </div>
+                            <div class="ai-tool-card clay-card i-glow" data-tool="water_retention">
+                                <span class="icon">💧</span>
+                                <span class="title">Water Retention</span>
+                            </div>
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="golden_ratio">
+                                <span class="icon">📐</span>
+                                <span class="title">Golden Ratio</span>
+                            </div>
+                            <div class="ai-tool-card clay-card pink-glow" data-tool="longevity">
+                                <span class="icon">⏳</span>
+                                <span class="title">Biological Age</span>
+                            </div>
+                            <div class="ai-tool-card clay-card blue-glow" data-tool="cognitive_forecast">
+                                <span class="icon">🧠</span>
+                                <span class="title">Focus Forecast</span>
+                            </div>
+                            <div class="ai-tool-card clay-card orange-glow" data-tool="metabolism_booster">
+                                <span class="icon">🌋</span>
+                                <span class="title">BMR Booster</span>
+                            </div>
+                            <div class="ai-tool-card clay-card r-glow" data-tool="joint_strain">
+                                <span class="icon">⚠️</span>
+                                <span class="title">Joint Strain</span>
+                            </div>
+                            <div class="ai-tool-card clay-card g-glow" data-tool="cardio_zones">
+                                <span class="icon">❤️</span>
+                                <span class="title">Cardio Zone</span>
+                            </div>
+                            <div class="ai-tool-card clay-card i-glow" data-tool="macro_cycling">
+                                <span class="icon">🚴</span>
+                                <span class="title">Macro Cycling</span>
+                            </div>
+                            <div class="ai-tool-card clay-card green-glow" data-tool="plate_composer">
+                                <span class="icon">🥗</span>
+                                <span class="title">Plate Composer</span>
+                            </div>
+                            <div class="ai-tool-card clay-card blue-glow" data-tool="spo2_recovery">
+                                <span class="icon">🫁</span>
+                                <span class="title">SpO2 Recovery</span>
+                            </div>
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="energy_split">
+                                <span class="icon">🔥</span>
+                                <span class="title">Energy Split</span>
+                            </div>
+                            <div class="ai-tool-card clay-card orange-glow" data-tool="consistency_predictor">
+                                <span class="icon">🎯</span>
+                                <span class="title">Consistency AI</span>
+                            </div>
+                            <div class="ai-tool-card clay-card p-glow" data-tool="vo2max">
+                                <span class="icon">🏃</span>
+                                <span class="title">VO2 Max</span>
+                            </div>
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="muscleheat">
+                                <span class="icon">🔥</span>
+                                <span class="title">Muscle Heatmap</span>
+                            </div>
+                            <div class="ai-tool-card clay-card blue-glow" data-tool="bmr">
+                                <span class="icon">⚡</span>
+                                <span class="title">BMR Calc</span>
+                            </div>
+                            <div class="ai-tool-card clay-card green-glow" data-tool="hrv">
+                                <span class="icon">💓</span>
+                                <span class="title">HRV Stress</span>
+                            </div>
+                            <div class="ai-tool-card clay-card pink-glow" data-tool="recovery">
+                                <span class="icon">🔋</span>
+                                <span class="title">Recovery Readiness</span>
+                            </div>
+                            <div class="ai-tool-card clay-card b-glow" data-tool="sweat">
+                                <span class="icon">💦</span>
+                                <span class="title">Sweat Rate</span>
+                            </div>
+                            <div class="ai-tool-card clay-card r-glow" data-tool="sleepcycle">
+                                <span class="icon">🌙</span>
+                                <span class="title">Sleep Cycle</span>
+                            </div>
+                            <div class="ai-tool-card clay-card g-glow" data-tool="stride">
+                                <span class="icon">📏</span>
+                                <span class="title">Stride & Cadence</span>
+                            </div>
+                            <div class="ai-tool-card clay-card i-glow" data-tool="bodyfat">
+                                <span class="icon">⚖️</span>
+                                <span class="title">Body Fat %</span>
+                            </div>
+                            <div class="ai-tool-card clay-card orange-glow" data-tool="onerep">
+                                <span class="icon">💪</span>
+                                <span class="title">One-Rep Max</span>
+                            </div>
+                            <div class="ai-tool-card clay-card p-glow" data-tool="macro">
+                                <span class="icon">🍏</span>
+                                <span class="title">Macros Splitter</span>
+                            </div>
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="whr">
+                                <span class="icon">📏</span>
+                                <span class="title">Waist-Height Ratio</span>
+                            </div>
+                            <div class="ai-tool-card clay-card blue-glow" data-tool="tdee">
+                                <span class="icon">🔥</span>
+                                <span class="title">TDEE Tracker</span>
+                            </div>
+                            <div class="ai-tool-card clay-card green-glow" data-tool="ibw">
+                                <span class="icon">🏋️</span>
+                                <span class="title">Ideal Weight</span>
+                            </div>
+                            <div class="ai-tool-card clay-card pink-glow" data-tool="aerobic">
+                                <span class="icon">🫁</span>
+                                <span class="title">Aerobic Limit</span>
+                            </div>
+                            <div class="ai-tool-card clay-card b-glow" data-tool="injury">
+                                <span class="icon">⚠️</span>
+                                <span class="title">Injury Risk</span>
+                            </div>
+                            <div class="ai-tool-card clay-card r-glow" data-tool="heartrate">
+                                <span class="icon">❤️</span>
+                                <span class="title">HR Zones</span>
+                            </div>
+                            <div class="ai-tool-card clay-card g-glow" data-tool="bonedensity">
+                                <span class="icon">🦴</span>
+                                <span class="title">Bone Density</span>
+                            </div>
+                            <div class="ai-tool-card clay-card i-glow" data-tool="ffmi">
+                                <span class="icon">💪</span>
+                                <span class="title">FFMI Index</span>
+                            </div>
+                            <div class="ai-tool-card clay-card orange-glow" data-tool="glycemic">
+                                <span class="icon">🍫</span>
+                                <span class="title">Glycemic Load</span>
+                            </div>
+                            <div class="ai-tool-card clay-card p-glow" data-tool="waterindex">
+                                <span class="icon">💧</span>
+                                <span class="title">Hydration Index</span>
+                            </div>
+                            <div class="ai-tool-card clay-card purple-glow" data-tool="mets">
+                                <span class="icon">🏃</span>
+                                <span class="title">METs Multiplier</span>
+                            </div>
+                        </div>
+                        <div style="height: 100px;"></div>
+                    </div>
+                </div>
+
+                <!-- 7. ADD WORKOUT SCREEN -->
+                <div class="screen" id="screen-add-workout">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-add-workout">‹</span>
+                        <h3>Add Workout</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+
+                    <div class="form-scrollable">
+                        <div class="input-group">
+                            <label>Workout Type</label>
+                            <select class="glass-select" id="add-workout-select">
+                                <option value="Running">Running</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Yoga">Yoga</option>
+                                <option value="Gym">Gym</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="category-icons-list">
+                            <div class="cat-icon-card active" data-cat="Running">
+                                <span>🏃</span>
+                                <span>Running</span>
+                            </div>
+                            <div class="cat-icon-card" data-cat="Cycling">
+                                <span>🚴</span>
+                                <span>Cycling</span>
+                            </div>
+                            <div class="cat-icon-card" data-cat="Yoga">
+                                <span>🧘</span>
+                                <span>Yoga</span>
+                            </div>
+                            <div class="cat-icon-card" data-cat="Gym">
+                                <span>🏋️</span>
+                                <span>Gym</span>
+                            </div>
+                            <div class="cat-icon-card" data-cat="Other">
+                                <span>⭐</span>
+                                <span>Other</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Duration (minutes)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="add-duration-val">60</span>
+                                <span class="stepper-unit">min</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-duration-minus">-</button>
+                                    <button class="step-btn" id="btn-duration-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Calories Burned (kcal)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="add-calories-val">450</span>
+                                <span class="stepper-unit">kcal</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-calories-minus">-</button>
+                                    <button class="step-btn" id="btn-calories-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Date</label>
+                            <div class="glass-card date-card" id="btn-add-workout-date">
+                                <span id="add-workout-date-text">28 May 2026</span>
+                                <span>📅</span>
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-save-workout">Save Workout</button>
+                    </div>
+                </div>
+
+                <!-- 8. LOG ACTIVITY SCREEN -->
+                <div class="screen" id="screen-log-activity">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-log-activity">‹</span>
+                        <h3>Log Activity</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+
+                    <div class="form-scrollable">
+                        <div class="input-group">
+                            <label>Activity Type</label>
+                            <select class="glass-select" id="log-activity-select">
+                                <option value="Walking">Walking</option>
+                                <option value="Running">Running</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Hiking">Hiking</option>
+                            </select>
+                        </div>
+
+                        <div class="category-icons-list">
+                            <div class="cat-icon-card active" data-act="Walking">
+                                <span>🚶</span>
+                                <span>Walking</span>
+                            </div>
+                            <div class="cat-icon-card" data-act="Running">
+                                <span>🏃</span>
+                                <span>Running</span>
+                            </div>
+                            <div class="cat-icon-card" data-act="Cycling">
+                                <span>🚴</span>
+                                <span>Cycling</span>
+                            </div>
+                            <div class="cat-icon-card" data-act="Hiking">
+                                <span>🥾</span>
+                                <span>Hiking</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Steps</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="log-steps-val">8000</span>
+                                <span class="stepper-unit">steps</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-steps-minus">-</button>
+                                    <button class="step-btn" id="btn-steps-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Calories Burned (kcal)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="log-calories-val">320</span>
+                                <span class="stepper-unit">kcal</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-log-calories-minus">-</button>
+                                    <button class="step-btn" id="btn-log-calories-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Date</label>
+                            <div class="glass-card date-card" id="btn-log-activity-date">
+                                <span id="log-activity-date-text">28 May 2026</span>
+                                <span>📅</span>
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-save-activity">Save Activity</button>
+                    </div>
+                </div>
+
+                <!-- 9. BODY STATS SCREEN -->
+                <div class="screen" id="screen-bodystats">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-bodystats">‹</span>
+                        <h3>Body Stats</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+
+                    <div class="analytics-tabs-header compact">
+                        <span class="tab active" id="tab-stats-overview">Overview</span>
+                        <span class="tab" id="tab-stats-history">History</span>
+                    </div>
+
+                    <div class="form-scrollable tab-body" id="body-stats-overview-view">
+                        <div class="glass-card progress-card glow-shadow">
+                            <div>
+                                <span class="lbl-small">Your BMI Status</span>
+                                <h2 class="bmi-title">23.7</h2>
+                                <span class="bmi-badge green">Normal</span>
+                            </div>
+                            <div class="visual-gauge">
+                                🟢
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="glass-card s-item">
+                                <div class="s-header"><span>Weight</span>🏋️</div>
+                                <div class="s-num"><span>72.5</span><span class="unit">kg</span></div>
+                            </div>
+                            <div class="glass-card s-item">
+                                <div class="s-header"><span>Height</span>📏</div>
+                                <div class="s-num"><span>175</span><span class="unit">cm</span></div>
+                            </div>
+                            <div class="glass-card s-item">
+                                <div class="s-header"><span>Body Fat</span>🔥</div>
+                                <div class="s-num"><span>18.5</span><span class="unit">%</span></div>
+                            </div>
+                            <div class="glass-card s-item">
+                                <div class="s-header"><span>Muscle Mass</span>💪</div>
+                                <div class="s-num"><span>56.3</span><span class="unit">kg</span></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card progress-card-linear">
+                            <div class="row">
+                                <span>Water Intake</span>
+                                <span class="bold">2.1 L / 3.0 L</span>
+                            </div>
+                            <div class="progress-bar-linear">
+                                <div class="bar-fill blue" style="width: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-update-stats-bottom" style="margin-top: 15px;">Update Stats</button>
+                    </div>
+
+                    <div class="form-scrollable tab-body hidden" id="body-stats-history-view">
+                        <div class="workouts-list" id="list-stats-history">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. WORKOUT DETAILS SCREEN -->
+                <div class="screen" id="screen-workout-details">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-workout-details">‹</span>
+                        <h3 id="workout-details-title">Running</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+
+                    <div class="form-scrollable" id="workout-details-body">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- 11. WATER INTAKE TRACKER SCREEN -->
+                <div class="screen" id="screen-water">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-water">‹</span>
+                        <h3>Water Intake</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+
+                    <div class="form-scrollable">
+                        <center style="margin: 15px 0;">
+                            <div class="water-circle">
+                                <svg viewBox="0 0 100 100" class="water-svg">
+                                    <circle cx="50" cy="50" r="44" class="circle-track" />
+                                    <circle cx="50" cy="50" r="44" class="circle-progress blue" id="water-progress-ring" stroke-dashoffset="75.3" />
+                                </svg>
+                                <div class="water-center">
+                                    <span class="droplet">💧</span>
+                                    <h2 id="water-liters-text">2.1 L</h2>
+                                    <span class="lbl-small">of 3 L</span>
+                                </div>
+                            </div>
+                        </center>
+
+                        <div class="water-stepper-row">
+                            <button class="glass-round-btn" id="btn-water-minus-step">-</button>
+                            <span class="bold">250 ml</span>
+                            <button class="glass-round-btn" id="btn-water-plus-step">+</button>
+                        </div>
+
+                        <h4 class="section-title">Recent Logs</h4>
+                        <div class="glass-card water-logs-card" id="list-water-logs">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-water-quick-add" style="margin-top: 25px;">Add Water (+250ml)</button>
+                    </div>
+                </div>
+
+                <!-- 12. PROFILE SCREEN -->
+                <div class="screen" id="screen-profile">
+                    <div class="profile-header-view">
+                        <!-- Hidden File input for avatar picture uploading -->
+                        <input type="file" id="input-avatar-upload" class="hidden" accept="image/*" style="display: none;">
+                        <div class="profile-avatar-wrapper glow-shadow clay-card" id="btn-avatar-profile-link" style="cursor:pointer; overflow:hidden;">
+                            <div class="avatar-inner" id="avatar-container-profile" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                                <img id="img-avatar-profile" src="default_avatar.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+                            </div>
+                        </div>
+                        <div class="profile-name-container" style="display:flex; align-items:center; justify-content:center; gap:8px; margin: 10px 0 5px 0;">
+                            <h2 class="p-name" id="profile-name-text" style="cursor: pointer; margin: 0;">Alex Johnson</h2>
+                            <span class="edit-icon" id="btn-edit-name" style="cursor:pointer; font-size:14px; opacity:0.6; transition: opacity 0.2s;">✏️</span>
+                            <input type="text" id="input-profile-name" class="glass-select hidden" style="width:150px; text-align:center; font-size:16px; font-weight:bold; color:white; padding:4px 8px; border-radius:8px; display:none; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);" value="Alex Johnson">
+                        </div>
+                    </div>
+
+                    <div class="glass-card settings-card">
+                        <div class="setting-item" id="set-goals">
+                            <div class="s-left">🎯 <span class="bold">My Goals</span></div>
+                            <span class="s-right neon-purple-txt" id="profile-steps-goal-text">10k steps ›</span>
+                        </div>
+                        <div class="setting-item" id="set-reminders">
+                            <div class="s-left">🔔 <span class="bold">Reminders</span></div>
+                            <span class="s-right">Set Alarms ›</span>
+                        </div>
+                        <div class="setting-item" id="set-achievements">
+                            <div class="s-left">🏆 <span class="bold">Achievements</span></div>
+                            <span class="s-right">XP Badges ›</span>
+                        </div>
+                        <div class="setting-item" id="set-statistics">
+                            <div class="s-left">📈 <span class="bold">Statistics</span></div>
+                            <span class="s-right">Total Metrics ›</span>
+                        </div>
+                        <div class="setting-item" id="set-darkmode">
+                            <div class="s-left">🌙 <span class="bold">Dark / Light Mode</span></div>
+                            <label class="switch">
+                                <input type="checkbox" checked id="toggle-darkmode-profile">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item" id="btn-share-profile">
+                            <div class="s-left">📱 <span class="bold">Share Profile</span></div>
+                            <span class="s-right">QR Card ›</span>
+                        </div>
+                        <div class="setting-item text-red" id="profile-logout">
+                            <div class="s-left">🚪 <span class="bold">Logout</span></div>
+                            <span>›</span>
+                        </div>
+                    </div>
+                    <div style="height: 100px;"></div>
+                </div>
+
+                <!-- 13. SLEEP & MOOD TRACKER SCREEN -->
+                <div class="screen" id="screen-sleep-mood">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-sleep-mood">‹</span>
+                        <h3>Sleep & Mood</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable">
+                        <div class="input-group">
+                            <label>Sleep Duration (hours)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="sleep-hours-val">7.5</span>
+                                <span class="stepper-unit">hrs</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-sleep-minus">-</button>
+                                    <button class="step-btn" id="btn-sleep-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-top:20px;">
+                            <label>How are you feeling today?</label>
+                            <div class="mood-selector-row">
+                                <div class="mood-emoji-card" data-mood="Tired">😢<span>Tired</span></div>
+                                <div class="mood-emoji-card" data-mood="Neutral">😐<span>Neutral</span></div>
+                                <div class="mood-emoji-card active" data-mood="Good">🙂<span>Good</span></div>
+                                <div class="mood-emoji-card" data-mood="Energetic">🤩<span>Active</span></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card progress-card-linear" style="margin-top: 25px;">
+                            <div class="row">
+                                <span>Sleep Goal Status</span>
+                                <span class="bold">7.5 hrs / 8.0 hrs</span>
+                            </div>
+                            <div class="progress-bar-linear">
+                                <div class="bar-fill blue" id="sleep-goal-progress" style="width: 93%;"></div>
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-save-sleep-mood" style="margin-top: 25px;">Save Log</button>
+                    </div>
+                </div>
+
+
+
+                <!-- 15. DEDICATED VISUAL CALENDAR SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-calendar">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-calendar">‹</span>
+                        <h3>FitLife Calendar</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable">
+                        <!-- Custom visual glass calendar card -->
+                        <div class="glass-card calendar-widget-card" style="margin-bottom:20px;">
+                            <div class="calendar-header-row">
+                                <span class="arrow-btn" id="btn-cal-prev">◀</span>
+                                <span class="month-title bold" id="text-cal-month-title">MAY 2026</span>
+                                <span class="arrow-btn" id="btn-cal-next">▶</span>
+                            </div>
+                            <!-- Weekdays -->
+                            <div class="calendar-days-grid weekdays">
+                                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                            </div>
+                            <!-- Days grid -->
+                            <div class="calendar-days-grid days" id="grid-calendar-days">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Selected Day Workouts List -->
+                        <h4 class="section-title" id="text-selected-date-logs">Workouts Logged on May 28</h4>
+                        <div class="workouts-list" id="list-calendar-day-logs">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. DEDICATED GOALS SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-my-goals">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-my-goals">‹</span>
+                        <h3>My Goals</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable">
+                        <div class="input-group">
+                            <label>Daily Steps Target</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="goals-steps-val">10000</span>
+                                <span class="stepper-unit">steps</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-gsteps-minus">-</button>
+                                    <button class="step-btn" id="btn-gsteps-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Daily Calories Target (kcal)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="goals-calories-val">2000</span>
+                                <span class="stepper-unit">kcal</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-gcalories-minus">-</button>
+                                    <button class="step-btn" id="btn-gcalories-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Daily Water Intake Target (ml)</label>
+                            <div class="glass-card stepper-card">
+                                <span class="stepper-val" id="goals-water-val">3000</span>
+                                <span class="stepper-unit">ml</span>
+                                <div class="stepper-controls">
+                                    <button class="step-btn" id="btn-gwater-minus">-</button>
+                                    <button class="step-btn" id="btn-gwater-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-save-goals" style="margin-top:20px;">Save Goals</button>
+                    </div>
+                </div>
+
+                <!-- 17. DEDICATED REMINDERS SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-reminders">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-reminders">‹</span>
+                        <h3>Set Reminders</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable">
+                        <!-- Water alarm -->
+                        <div class="glass-card alarm-settings-card">
+                            <div class="row-top">
+                                <span>💧 Water Hydration Reminder</span>
+                                <label class="switch">
+                                    <input type="checkbox" checked id="toggle-remind-water">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="alarm-time-row">
+                                <label>Every</label>
+                                <select class="glass-select compact" id="select-remind-water-hours">
+                                    <option value="1">1 Hour</option>
+                                    <option value="2" selected>2 Hours</option>
+                                    <option value="3">3 Hours</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Workout Alarm -->
+                        <div class="glass-card alarm-settings-card">
+                            <div class="row-top">
+                                <span>🏋️ Daily Workout Reminder</span>
+                                <label class="switch">
+                                    <input type="checkbox" checked id="toggle-remind-workout">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="alarm-time-row">
+                                <label>Time</label>
+                                <input type="time" class="glass-time-picker" value="08:00" id="input-remind-workout-time">
+                            </div>
+                        </div>
+
+                        <button class="neon-btn font-outfit" id="btn-save-reminders" style="margin-top:20px;">Save Reminders</button>
+                    </div>
+                </div>
+
+                <!-- 18. DEDICATED SEPARATE ACHIEVEMENTS SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-achievements-screen">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-achievements-screen">‹</span>
+                        <h3>FitLife Achievements</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable" style="text-align:center;">
+                        <div class="xp-showcase glow-shadow">
+                            <span class="xp-val" id="ach-screen-xp">XP: 150</span>
+                            <span class="xp-lbl">Unlocked Badges</span>
+                        </div>
+                        
+                        <div class="badge-deck" id="grid-achievements-cards">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19. DEDICATED SEPARATE STATISTICS SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-statistics-screen">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-statistics-screen">‹</span>
+                        <h3>All Statistics</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable">
+                        <div class="glass-card stat-detail-card" style="margin-bottom:14px;">
+                            <span class="icon">👣</span>
+                            <div class="text">
+                                <span class="lbl">Cumulative Steps</span>
+                                <h3 id="stat-screen-steps">7,245 Steps</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card stat-detail-card" style="margin-bottom:14px;">
+                            <span class="icon">🔥</span>
+                            <div class="text">
+                                <span class="lbl">Cumulative Calories</span>
+                                <h3 id="stat-screen-calories">680 kcal</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card stat-detail-card" style="margin-bottom:14px;">
+                            <span class="icon">⏱️</span>
+                            <div class="text">
+                                <span class="lbl">Workout Minutes</span>
+                                <h3 id="stat-screen-duration">45 Minutes</h3>
+                            </div>
+                        </div>
+                        <div class="glass-card stat-detail-card" style="margin-bottom:14px;">
+                            <span class="icon">⚡</span>
+                            <div class="text">
+                                <span class="lbl">Fitness Streak</span>
+                                <h3>5 Days</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20. DEDICATED SEPARATE SHARE PROFILE SCREEN (NEW SCREEN) -->
+                <div class="screen" id="screen-share-profile-screen">
+                    <div class="screen-appbar">
+                        <span class="btn-back" id="back-share-profile-screen">‹</span>
+                        <h3>Share QR Card</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="form-scrollable" style="text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100%;">
+                        <div class="glass-card share-card-bezel glow-shadow">
+                            <div class="profile-header-view" style="margin: 10px 0 16px 0;">
+                                <div class="profile-avatar-wrapper" style="overflow:hidden;">
+                                    <div class="avatar-inner" id="avatar-container-share" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+                                        <img id="img-avatar-share" src="default_avatar.png" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                    </div>
+                                </div>
+                                <h2 class="p-name" id="share-name-text" style="font-size:16px;">Alex Johnson</h2>
+                            </div>
+                            <div class="qr-code-bezel" style="background:white; padding:12px; border-radius:12px; width:120px; height:120px; margin:0 auto 10px auto;">
+                                <svg viewBox="0 0 100 100" style="width:100%; height:100%;">
+                                    <rect x="0" y="0" width="100" height="100" fill="none"/>
+                                    <rect x="10" y="10" width="25" height="25" fill="#7b2cbf"/>
+                                    <rect x="15" y="15" width="15" height="15" fill="white"/>
+                                    <rect x="18" y="18" width="9" height="9" fill="#7b2cbf"/>
+                                    
+                                    <rect x="65" y="10" width="25" height="25" fill="#7b2cbf"/>
+                                    <rect x="70" y="15" width="15" height="15" fill="white"/>
+                                    <rect x="73" y="18" width="9" height="9" fill="#7b2cbf"/>
+
+                                    <rect x="10" y="65" width="25" height="25" fill="#7b2cbf"/>
+                                    <rect x="15" y="70" width="15" height="15" fill="white"/>
+                                    <rect x="18" y="73" width="9" height="9" fill="#7b2cbf"/>
+
+                                    <rect x="45" y="45" width="10" height="10" fill="#9d4edd"/>
+                                    <rect x="55" y="55" width="10" height="10" fill="#ff007f"/>
+                                    <rect x="65" y="65" width="15" height="10" fill="#7b2cbf"/>
+                                    <rect x="45" y="65" width="10" height="15" fill="#00e5ff"/>
+                                </svg>
+                            </div>
+                            <span class="bold" style="font-size:12px;">Scan Profile QR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Glass Nav Bar -->
+                <div class="bottom-glass-navbar" id="phone-bottom-navbar">
+                    <div class="nav-tab active" data-tab="0">
+                        <span class="icon">🏠</span>
+                        <span>Home</span>
+                    </div>
+                    <div class="nav-tab" data-tab="1">
+                        <span class="icon">🏋️</span>
+                        <span>Workouts</span>
+                    </div>
+                    <div class="nav-tab" data-tab="2">
+                        <span class="icon">📊</span>
+                        <span>Progress</span>
+                    </div>
+                    <div class="nav-tab" data-tab="3">
+                        <span class="icon">🧠</span>
+                        <span>AI Smart</span>
+                    </div>
+                    <div class="nav-tab" data-tab="4">
+                        <span class="icon">👤</span>
+                        <span>Profile</span>
+                    </div>
+                </div>
+
+                <!-- PDF Report dynamic overlay modal -->
+                <div class="bottom-sheet-modal hidden" id="pdf-modal" style="text-align:center;">
+                    <div class="sheet-indicator"></div>
+                    <h3>Analytics PDF Report</h3>
+                    <div class="glass-card" style="padding:15px; margin-bottom:15px; background:rgba(255,255,255,0.03); text-align:left;">
+                        <span class="bold" style="font-size:12px; color:var(--neon-green);">📄 fitlife_report_alex.pdf</span>
+                        <p style="font-size:10px; color:var(--text-secondary); margin-top:4px;">Includes Weekly Steps, Calories burned, and Weight progress curves.</p>
+                    </div>
+                    <button class="neon-btn font-outfit" id="btn-download-pdf-real" style="margin-bottom:10px;">Download Report</button>
+                </div>
+
+                <!-- AI Hub dynamic calculator overlay modal -->
+                <div class="bottom-sheet-modal hidden" id="modal-ai-hub-tool" style="text-align:center; max-height:80%; overflow-y:auto; z-index: 10000;">
+                    <div class="sheet-indicator"></div>
+                    <div class="screen-appbar" style="display:flex; justify-content:space-between; align-items:center; border-bottom:none; margin-bottom:10px; padding:0 10px;">
+                        <span class="btn-back" id="btn-close-ai-hub" style="font-size:22px;">‹</span>
+                        <h3 id="ai-hub-tool-title" style="font-family:var(--font-outfit); font-size:15px; font-weight:bold; margin:0;">AI Calculator</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div id="ai-hub-tool-description" style="font-size:9px; color:var(--text-secondary); margin:4px 0 12px 0; line-height:1.3; text-align:left; padding:0 12px;"></div>
+                    <div class="glass-card" id="ai-hub-tool-inputs" style="padding:12px; margin-bottom:12px; background:rgba(255,255,255,0.02); text-align:left; display:flex; flex-direction:column; gap:8px;">
+                        <!-- Inputs dynamically loaded by app.js -->
+                    </div>
+                    <button class="neon-btn font-outfit" id="btn-ai-hub-calculate" style="margin-bottom:12px; height: 38px;">Analyze with AI</button>
+                    <div class="glass-card hidden" id="ai-hub-tool-results" style="padding:12px; background:rgba(157,78,221,0.08); border:1px solid rgba(157,78,221,0.15); text-align:left; margin-bottom:10px;">
+                        <span class="bold" style="color:var(--neon-green); font-size:11px;">🤖 AI Advisor Analysis:</span>
+                        <p id="ai-hub-tool-result-text" style="font-size:10px; color:white; margin-top:4px; line-height:1.4; font-weight:normal;"></p>
+                    </div>
+                </div>
+
+                <!-- Body Stats update dynamic overlay modal -->
+                <div class="bottom-sheet-modal hidden" id="modal-update-stats-tool" style="text-align:center; max-height:80%; overflow-y:auto; z-index: 10000;">
+                    <div class="sheet-indicator"></div>
+                    <div class="screen-appbar" style="display:flex; justify-content:space-between; align-items:center; border-bottom:none; margin-bottom:10px; padding:0 10px;">
+                        <span class="btn-back" id="btn-close-update-stats" style="font-size:22px;">‹</span>
+                        <h3 style="font-family:var(--font-outfit); font-size:15px; font-weight:bold; margin:0;">Update Body Stats</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="glass-card" style="padding:12px; margin-bottom:12px; background:rgba(255,255,255,0.02); text-align:left; display:flex; flex-direction:column; gap:8px;">
+                        <div class="input-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" step="0.1" id="input-stat-weight" class="glass-select" value="72.5" style="color:white; padding:0 10px;">
+                        </div>
+                        <div class="input-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="input-stat-height" class="glass-select" value="175" style="color:white; padding:0 10px;">
+                        </div>
+                        <div class="input-group">
+                            <label>Body Fat (%)</label>
+                            <input type="number" step="0.1" id="input-stat-fat" class="glass-select" value="18.5" style="color:white; padding:0 10px;">
+                        </div>
+                        <div class="input-group">
+                            <label>Muscle Mass (kg)</label>
+                            <input type="number" step="0.1" id="input-stat-muscle" class="glass-select" value="56.3" style="color:white; padding:0 10px;">
+                        </div>
+                    </div>
+                    <button class="neon-btn font-outfit" id="btn-confirm-update-stats" style="margin-bottom:12px; height: 38px;">Save Stats</button>
+                </div>
+
+                <!-- AI Meal Scanner dynamic overlay modal -->
+                <div class="bottom-sheet-modal hidden" id="modal-ai-meals-tool" style="text-align:center; max-height:80%; overflow-y:auto; z-index: 10000;">
+                    <div class="sheet-indicator"></div>
+                    <div class="screen-appbar" style="display:flex; justify-content:space-between; align-items:center; border-bottom:none; margin-bottom:10px; padding:0 10px;">
+                        <span class="btn-back" id="btn-close-ai-meals" style="font-size:22px;">‹</span>
+                        <h3 style="font-family:var(--font-outfit); font-size:15px; font-weight:bold; margin:0;">AI Meal Scanner</h3>
+                        <span style="width:20px;"></span>
+                    </div>
+                    <div class="glass-card" style="padding:16px; margin-bottom:15px; text-align:center; background:linear-gradient(135deg, rgba(76,201,240,0.08) 0%, rgba(123,44,191,0.04) 100%);">
+                        <span style="font-size:32px;">🥗</span>
+                        <p style="font-size:10px; color:var(--text-secondary); line-height:1.4; margin-top:4px;">Type what you ate, and our AI will estimate your calories, protein, carbs, and fat!</p>
+                    </div>
+                    <div class="glass-card" style="padding:12px; margin-bottom:12px; background:rgba(255,255,255,0.02); text-align:left; display:flex; flex-direction:column; gap:8px;">
+                        <div class="input-group">
+                            <label style="font-weight:bold; font-size:11px;">Describe Your Meal</label>
+                            <input type="text" placeholder="e.g. 2 fried eggs, a slice of toast, 1 banana" id="input-ai-meal-text" class="glass-select" style="color:white; padding:0 10px;">
+                        </div>
+                    </div>
+                    <button class="neon-btn font-outfit" id="btn-ai-meal-scan" style="margin-bottom:12px; height: 38px;">Scan Meal Macros</button>
+                    
+                    <!-- Scan Results (Hidden by default) -->
+                    <div class="glass-card hidden" id="ai-meal-results" style="padding:12px; text-align:left; margin-bottom:10px; background:rgba(0, 229, 255, 0.08); border:1px solid rgba(0, 229, 255, 0.15);">
+                        <span class="bold" style="font-size:11px; color:var(--neon-green);">🥗 AI Estimation:</span>
+                        <div style="display:flex; gap:8px; margin-top:8px;">
+                            <div class="glass-card" style="padding: 6px; flex:1; text-align:center; background:rgba(255,255,255,0.02);">
+                                <span style="font-size:8px; color:var(--text-secondary); display:block;">Calories</span>
+                                <span id="ai-meal-cals" style="font-size:12px; font-weight:bold; color:var(--neon-pink);">320</span>
+                                <span style="font-size:8px; color:var(--neon-pink);">kcal</span>
+                            </div>
+                            <div class="glass-card" style="padding: 6px; flex:1; text-align:center; background:rgba(255,255,255,0.02);">
+                                <span style="font-size:8px; color:var(--text-secondary); display:block;">Protein</span>
+                                <span id="ai-meal-protein" style="font-size:12px; font-weight:bold; color:var(--neon-blue);">18g</span>
+                            </div>
+                            <div class="glass-card" style="padding: 6px; flex:1; text-align:center; background:rgba(255,255,255,0.02);">
+                                <span style="font-size:8px; color:var(--text-secondary); display:block;">Carbs</span>
+                                <span id="ai-meal-carbs" style="font-size:12px; font-weight:bold; color:var(--neon-purple);">35g</span>
+                            </div>
+                        </div>
+                        <button class="neon-btn font-outfit" id="btn-ai-meal-log" style="margin-top:10px; height: 32px; font-size:10px; background:linear-gradient(135deg, var(--neon-green) 0%, var(--neon-blue) 100%);">Add to Today's Calories</button>
+                    </div>
+                </div>
+
+                <div class="modal-overlay hidden" id="modal-overlay-bg"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Core interactive scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
