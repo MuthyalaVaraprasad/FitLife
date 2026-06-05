@@ -576,50 +576,67 @@ function setupEventListeners() {
         });
     }
 
-    // Google Sign-In Event Handler
+    // Google Sign-In Event Handler using Direct Google Cloud OAuth 2.0 (No Firebase required!)
     const btnGoogleLogin = document.getElementById('btn-google-login');
     if (btnGoogleLogin) {
         btnGoogleLogin.addEventListener('click', () => {
-            if (isRealFirebaseEnabled && typeof firebase !== 'undefined') {
-                showNotchNotification('🔐 Connecting to Google Account...');
+            if (typeof google !== 'undefined' && google.accounts && google.accounts.oauth2) {
+                showNotchNotification('🔐 Connecting to Google Cloud Account...');
                 
-                const provider = new firebase.auth.GoogleAuthProvider();
-                firebase.auth().signInWithPopup(provider)
-                    .then((result) => {
-                        const user = result.user;
-                        
-                        // Sync Google profile info to application state
-                        state.profile.name = user.displayName || 'Alex Johnson';
-                        state.profile.email = user.email || 'alex@example.com';
-                        
-                        // If user photo exists, sync it
-                        if (user.photoURL) {
-                            state.profile.avatar = user.photoURL;
-                            syncAvatarUI(user.photoURL);
+                try {
+                    const tokenClient = google.accounts.oauth2.initTokenClient({
+                        client_id: '318645905499-uru578cqk5h7kt6smn8l7li6goqkjoe9.apps.googleusercontent.com',
+                        scope: 'https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email',
+                        callback: (tokenResponse) => {
+                            if (tokenResponse && tokenResponse.access_token) {
+                                fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                                    headers: {
+                                        'Authorization': `Bearer ${tokenResponse.access_token}`
+                                    }
+                                })
+                                .then(res => res.json())
+                                .then(user => {
+                                    state.profile.name = user.name || 'Alex Johnson';
+                                    state.profile.email = user.email || 'alex@example.com';
+                                    
+                                    if (user.picture) {
+                                        state.profile.avatar = user.picture;
+                                        syncAvatarUI(user.picture);
+                                    }
+                                    
+                                    updateDashboardUI();
+                                    saveStateToLocalStorage();
+                                    
+                                    // Save fields to local storage so they persist across reloads
+                                    localStorage.setItem('fitlife_profile_name', state.profile.name);
+                                    if (user.picture) {
+                                        localStorage.setItem('fitlife_avatar', user.picture);
+                                    }
+                                    syncProfileNameUI();
+                                    
+                                    showNotchNotification('👋 Welcome, ' + state.profile.name + '!');
+                                    transitionScreen('screen-auth', 'screen-home');
+                                })
+                                .catch(err => {
+                                    console.error("Fetch UserInfo Error:", err);
+                                    showNotchNotification('❌ Failed to retrieve user details.');
+                                    triggerDemoGoogleAuth();
+                                });
+                            } else {
+                                showNotchNotification('❌ Authentication cancelled or failed.');
+                            }
                         }
-                        
-                        // Refresh Home greeting and stats
-                        updateDashboardUI();
-                        
-                        // Save modified profile to localStorage
-                        localStorage.setItem('fitlife_profile', JSON.stringify(state.profile));
-                        
-                        showNotchNotification('👋 Welcome, ' + state.profile.name + '!');
-                        transitionScreen('screen-auth', 'screen-home');
-                    })
-                    .catch((error) => {
-                        console.error("Google Auth Error:", error);
-                        showNotchNotification('❌ Login Failed: ' + error.message);
-                        
-                        // Gracefully fallback to Demo Mode on failure so testing doesn't block
-                        setTimeout(() => {
-                            showNotchNotification('⚠️ Falling back to Demo Auth Mode.');
-                            triggerDemoGoogleAuth();
-                        }, 1800);
                     });
+                    
+                    tokenClient.requestAccessToken({ prompt: 'consent' });
+                } catch (e) {
+                    console.error("Google Auth Exception:", e);
+                    showNotchNotification('⚠️ Google Auth Init failed. Using Demo Auth.');
+                    triggerDemoGoogleAuth();
+                }
             } else {
-                // Demo Mode
-                showNotchNotification('⚠️ Running in Demo Auth mode. Update firebaseConfig in app.js for real Google login.');
+                // Fallback to Demo Mode if Google script not loaded yet (offline mode)
+                showNotchNotification('⚠️ Direct Google SDK loading... using Demo Auth.');
                 triggerDemoGoogleAuth();
             }
         });

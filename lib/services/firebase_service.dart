@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseService {
   static final FirebaseService instance = FirebaseService._init();
@@ -37,13 +39,18 @@ class FirebaseService {
   }
 
   Future<Map<String, dynamic>> loginWithGoogle() async {
-    // Simulates GoogleSignIn & FirebaseAuth credential exchange
-    await Future.delayed(const Duration(milliseconds: 1000));
+    final GoogleSignInAccount? googleUser = await GoogleSignIn(
+      clientId: '318645905499-uru578cqk5h7kt6smn8l7li6goqkjoe9.apps.googleusercontent.com',
+    ).signIn();
+    if (googleUser == null) {
+      throw Exception('Sign in aborted by user');
+    }
+
     return {
-      'uid': 'fb_user_google',
-      'email': 'alex.google@example.com',
-      'displayName': 'Alex Google-User',
-      'photoUrl': 'https://example.com/photo.jpg',
+      'uid': googleUser.id,
+      'email': googleUser.email,
+      'displayName': googleUser.displayName ?? '',
+      'photoUrl': googleUser.photoUrl ?? '',
     };
   }
 

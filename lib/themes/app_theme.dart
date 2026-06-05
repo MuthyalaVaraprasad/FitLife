@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
+  static const String fontOutfit = 'Outfit';
+  
   // Theme mode toggle state placeholder (managed by provider)
   static bool isDarkMode = true;
 
